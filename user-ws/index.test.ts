@@ -1,13 +1,12 @@
 import { describe, test, expect } from "bun:test";
-import dotenv from "dotenv";
-dotenv.config();
 
-const BACKEND_URL = `ws://localhost:${process.env.PORT}`;
+const BACKEND_URL1 = `ws://localhost:8080`;
+const BACKEND_URL2 = `ws://localhost:8081`;
 
 describe("Chat application", () => {
   test("Message sent from room1 reahces anpther participant in room 1", async () => {
-    const ws1 = new WebSocket(BACKEND_URL);
-    const ws2 = new WebSocket(BACKEND_URL);
+    const ws1 = new WebSocket(BACKEND_URL1);
+    const ws2 = new WebSocket(BACKEND_URL2);
 
     // make sure the sockes are connected
 
