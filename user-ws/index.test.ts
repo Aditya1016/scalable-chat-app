@@ -1,4 +1,4 @@
-import { beforeAll, describe } from "bun:test";
+import { describe, test, expect } from "bun:test";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -11,19 +11,21 @@ describe("Chat application", () => {
 
     // make sure the sockes are connected
 
-    await new Promise<void>((resolve, reject) => {
-      let count = 1;
-      ws1.onopen = () => { 
+    await new Promise<void>((resolve, _) => {
+      let count = 0;
+      ws1.onopen = () => {
         count++;
-        if(count == 2){
-            resolve();
+        if (count == 2) {
+          resolve();
+          console.log("Resolved")
         }
       };
 
       ws2.onopen = () => {
         count++;
-        if(count == 2){
-            resolve();
+        if (count == 2) {
+          resolve();
+          console.log("Resolved")
         }
       };
     });
@@ -41,5 +43,24 @@ describe("Chat application", () => {
         room: "Room 1",
       })
     );
+
+    await new Promise<void>((resolve) => {
+      ws2.onmessage = ({data}) => {
+        const parsedData = JSON.parse(data);
+        expect(parsedData.type === "chat");
+        expect(parsedData.message === "Hi there");
+        resolve()
+      };
+
+      ws1.send(
+        JSON.stringify({
+          type: "chat",
+          room: "Room 1",
+          message: "Hi there",
+        })
+      );
+
+      console.log("sent")
+    });
   });
 });

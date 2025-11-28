@@ -33,5 +33,5 @@ wss.on('connection', (ws) => {
             rooms[room]?.sockets.map(socket => socket.send(data));
         } 
     })
-    ws.send('something')
+    // ws.send('something')
 })
